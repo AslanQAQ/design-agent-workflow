@@ -1,0 +1,5 @@
+设计 Agent 工作流 · 许可范围
+
+1. 原创 Skill 与脚本按 MIT License 授权。v0.1 对应 01-workflow-core/skills/design-order-delivery/ 全目录，包括 SKILL.md 及其引用的 references/。完整条款见 LICENSES/MIT.txt。
+2. 本仓库的原创教程、检查表、README.md 和 CHANGELOG.md 按 Creative Commons Attribution 4.0 International（CC BY 4.0）授权。完整条款见 LICENSES/CC-BY-4.0.txt 及 https://creativecommons.org/licenses/by/4.0/ 。推荐署名为“可编辑 PPT 交付工作流贡献者”。
+3. 读者 ZIP 内的原创 Skill 与原创文档分别适用以上两种许可。第三方工具适用其各自的许可。
