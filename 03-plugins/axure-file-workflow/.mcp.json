@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "axure_file_workflow": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "src/server.mjs"
+      ],
+      "cwd": "./"
+    }
+  }
+}

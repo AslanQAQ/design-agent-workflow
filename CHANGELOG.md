@@ -1,5 +1,18 @@
 # 版本记录
 
+## plugins-v1.0.0 · 设计软件插件合集
+
+2026 年 12 月 18 日。插件单独发包，主工作流仍为 v1.2.0。[下载页](https://github.com/AslanQAQ/design-agent-workflow/releases/tag/plugins-v1.0.0) · [接入和权限说明](03-plugins/README.md)
+
+- 公开 Photoshop 1.3.2、Illustrator 1.4.1、CorelDRAW 1.0.1、Axure RP 11 0.3.2 的自研源码。按独立目录整理入口，通用脚本需主动开启，Axure 工程需先登记。
+- 单独提供 PS 批量替换 1.3.4 满版商品主图示例。适合先用自带的商品表、图片和 PSD 模板试做。
+- 两份文件的 SHA-256 校验值如下，可用来检查下载内容是否一致。
+
+| 文件 | SHA-256 |
+|---|---|
+| [design-plugins-v1.0.0.zip](https://github.com/AslanQAQ/design-agent-workflow/releases/download/plugins-v1.0.0/design-plugins-v1.0.0.zip) | `e8a412f10d1e5609caa078bf6f0b7e9b3b7895604fe7b4bb760b4eb5ffa82b70` |
+| [ps-batch-replace-1.3.4.zip](https://github.com/AslanQAQ/design-agent-workflow/releases/download/plugins-v1.0.0/ps-batch-replace-1.3.4.zip) | `68fd71dc519eea716d3520c7b6f7b6328c759a75fe83335efff9282320a2f92b` |
+
 ## v1.2.0 · 美工接单与交付质检
 
 发布日期为 2026 年 12 月 18 日。本次公开版开始与主技能的版本号一致，从 v0.1 的 PPT 专项扩展到通用工作流。

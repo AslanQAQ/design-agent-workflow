@@ -1,5 +1,6 @@
 设计 Agent 工作流 · 许可范围
 
 1. 原创 Skill 和脚本按 MIT License 授权。仓库 01-workflow-core/skills/design-order-delivery/ 全目录和读者 ZIP 中的 design-order-delivery/ 目录均适用，包括 SKILL.md、references/ 与 agents/。完整条款在该技能目录的 LICENSE.txt 及 LICENSES/MIT.txt。再分发时保留版权与许可声明。
-2. 技能目录之外的原创教程、检查表、README.md、快速开始.md 和 CHANGELOG.md 按 Creative Commons Attribution 4.0 International（CC BY 4.0）授权。完整条款见 LICENSES/CC-BY-4.0.txt 及 https://creativecommons.org/licenses/by/4.0/ 。沿用首版推荐署名“可编辑 PPT 交付工作流贡献者”。请标明来源、附许可链接，并说明是否修改。不得暗示原作者为其他产品或服务提供背书。
-3. 第三方软件、脚本、字体、图片与案例适用各自许可。文中的链接只提供查找入口，不转授相关权利。
+2. 除第 3 条单独列出的插件外，技能目录之外的原创教程、检查表、README.md、快速开始.md 和 CHANGELOG.md 按 Creative Commons Attribution 4.0 International（CC BY 4.0）授权。完整条款见 LICENSES/CC-BY-4.0.txt 及 https://creativecommons.org/licenses/by/4.0/ 。沿用首版推荐署名“可编辑 PPT 交付工作流贡献者”。请标明来源、附许可链接，并说明是否修改。不得暗示原作者为其他产品或服务提供背书。
+3. 03-plugins/ 及插件合集内的原创代码、程序读取的 WORKFLOW.txt、清单和配置示例采用 MIT 许可。说明文档采用 CC BY 4.0，推荐署名“设计 Agent 工作流贡献者”。请保留相应许可和来源，注明改动。随附的独立 PS 批量替换读者包以包内许可说明为准。
+4. 第三方软件、脚本、字体、图片与案例适用各自许可。文中的链接只提供查找入口，不转授相关权利。

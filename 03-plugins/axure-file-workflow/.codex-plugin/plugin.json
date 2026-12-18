@@ -1,0 +1,12 @@
+{
+  "name": "axure-file-workflow",
+  "version": "0.3.2",
+  "description": "检查 RP 文件，修改文字和页面后另存，比较结构。",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Axure RP 11 工作流",
+    "shortDescription": "检查 RP 文件，修改文字和页面后另存，比较结构。",
+    "longDescription": "检查 RP 文件，修改文字和页面后另存，比较结构。 请先查看目录中的环境与权限说明。",
+    "category": "Design"
+  }
+}

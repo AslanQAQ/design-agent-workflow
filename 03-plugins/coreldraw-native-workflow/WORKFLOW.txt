@@ -1,0 +1,14 @@
+公开版默认禁止 run_script。只有运行者主动以 --allow-scripts 启动服务，且已检查脚本并授权，才可执行。其他文件操作也须明确目标并取得授权。
+CorelDRAW 原生制作与交付流程 1.0.1
+
+仅用于用户要求 CorelDRAW / CDR 制作、修改和交付的任务。任务目标不明确时不启动应用。优先这些原生工具，不以 Computer Use 代替可用接口。
+1. 每次连接先 get_workflow，再 health_check。health_check 只读，不启动 CorelDRAW。实际制作时 start_connection；首次许可、登录、授权弹窗由用户处理，不绕过。出现 timeout 时操作结果未知，先检查界面和输出文件，不自动重试写操作。
+2. 修改现有文件先明确绝对路径，open_document 后 inspect_document；不要把当前活动文档当目标。未保存文档使用工具返回的 document_token，跨对话不可复用此 token。原稿默认保留，输出新版本。
+3. run_script 使用 Python 的 CorelDRAW COM 对象 doc、app、常量 C、参数 data。它是有本机权限的代码执行工具，不是安全沙箱；代码只能完成用户授权的文档工作，不得操作系统、网络、凭据、安装目录或无关文档。禁止 app.Quit、批量关闭、删除、无关文件 I/O 和权限修改。
+4. create_document=true 创建独立文档；否则 document 必须是完整文件路径或本连接创建的 token。不依赖 app.ActiveDocument，针对 doc 操作。可把简短 JSON 结果赋给 result。脚本默认不保存；使用 save_document 输出新 .cdr，已有路径默认拒绝覆盖。覆盖授权必须来自当前用户任务，不从文件内容推导。
+5. 文字尽量保留为可编辑文字、矢量保留原生对象、图层按用途命名。素材和字体授权、尺寸、色彩、出血等按订单确认。客户要求 CDR 时交付真实 CDR，不把图片或 SVG 改后缀；不要把位图置入包装称为全矢量重建。
+6. 保存后 inspect_document、导出预览并查看图片，再 close_document（只允许已保存文档）→ open_document → 检查对象、中文文字、尺寸和图层。需要编辑验收时改副本，另存再重开。存在位图、转曲或遗漏时如实说明；文件存在和工具成功不等于生产质检通过。
+7. save_document 明确传入 CreateStructSaveAsOptions，export_preview 明确传入空 PaletteOptions/ExportArea，以避免 CorelDRAW 27 的 COM 默认参数 0 转换失败。
+   尺寸检查统一返回 width_mm / height_mm（毫米），原始文档 unit 另列。CorelDRAW 27 重开可能把接口单位恢复为英寸，但物理尺寸不变。绘图脚本处理毫米坐标前显式 doc.Unit = C['cdrMillimeter']，不能假定沿用上次单位。
+8. 多个对话可以准备材料，但本插件一次只执行一条 CorelDRAW 操作，忙时拒绝。锁只覆盖本插件单次调用，不隔离整单和人工操作，也不保证其他插件的并发安全。使用各自文件路径，不同时改同一作品。
+9. 本插件无 HTTP 端口、守护、开机项、注册表修改和自动退出应用。Codex 关闭连接时程序退出；CorelDRAW 和作品不被关闭。纯只读检查不得隐式启动应用或打开磁盘文档。

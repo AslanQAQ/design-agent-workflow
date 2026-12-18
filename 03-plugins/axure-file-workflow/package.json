@@ -1,0 +1,13 @@
+{
+  "name": "axure-file-workflow",
+  "version": "0.3.2",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.1"
+  }
+}

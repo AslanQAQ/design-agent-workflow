@@ -1,0 +1,32 @@
+公开版默认禁止 run_script。只有运行者主动以 --allow-scripts 启动服务，且已检查脚本并授权，才可执行。其他文件操作也须明确目标并取得授权。
+Photoshop 原生制作与交付流程 1.3.2
+1.3.2 导出时从实际图片读取嵌入色彩配置，核对 Photoshop 导出副本的配置名称和颜色空间。错配、缺失或无法读取时保留诊断信息并停止发布。
+
+仅用于用户要求的本机 Photoshop / PSD 制作、修改、检查或连接。优先此原生接口，避免用 Computer Use 代替可用接口。
+1. 首次 get_workflow，然后 health_check。健康检查只读且不启动应用；用户已授权制作或连接时才 start_connection，默认只连接已有 Photoshop。明确获准启动时才传 allow_launch=true，无额外面板、黑色窗口或开机任务。
+2. 修改已有文档先明确完整本地路径，open_document 后 inspect_document。新文档使用 create_document 返回的 document_token，token 只对当前连接有效。不能把当前活动文档当作目标。
+3. run_script 为 ES3 ExtendScript，doc 是已核对目标，data 为输入，结果赋给 result。原生 Photoshop DOM、Action Manager 可用。此代码具有当前用户权限，并非安全沙箱；只执行用户授权的文档操作，不操作系统、凭据、网络或无关文件。
+4. 默认保留旧版，save_document 另存 PSD，已存在目标会拒绝。export_preview 从指定文档导出 PNG/JPG，也拒绝覆盖。close_document 拒绝关闭任何未保存文档。新文档先保存再关闭。
+5. 正式交付保留同版源稿保存重开及结构检查。独立副本修改保存重开在首次建立编辑结构、换格式/工具、结构变化或异常时进行；同版证据可复用，小改不反复全套试改，重点看真实导出的需求和视觉效果。预览来自同一版工程。连接成功不等于客户作品或印刷质量通过。
+6. 首次等待最多20秒；返回 status=running 和 operation_id 时，原操作仍在执行，不结束工作进程、不撤销文档token。用 connection(action=operation_status,operation_id=原ID,wait_seconds=0至20)继续查询；查询不重发，原结果可重复读取。原操作未定时拒绝新命令。diagnose不依赖COM，可同时检查弹窗；无弹窗不能证明软件空闲。客户端被关闭、工作进程退出或回包异常仍可能结果未知；先核对，不盲目重试，不把文件存在当完成。
+7. 命名互斥仅防止本插件命令同时执行，不提供整单排队，也不防止人工或其他工具更改。多订单必须明确各自文件，不能并行写同一文档。
+8. 不自动关闭 Photoshop，不修改安装目录、注册表、PATH、代理、防火墙、首选项；不上传作品。生成式填充、云端授权、智能对象专项、复杂印前与重启后长期稳定性需独立验收，不能从基础测试推断。
+
+发现入口为 get_workflow、connection、document 三项，旧工具名仍可兼容调用。get_workflow 返回全部操作参数。connection 的 action 为 health_check/start_connection/operation_status/diagnose/list_documents；document 支持原七项操作及 recover_document，parameters 为对应参数。
+保存、导出与脚本都显式激活已核对的 doc，并在 finally 恢复原活动文档；Photoshop 正在前台时拒绝文档变更。失败返回撤销已连接状态，必须重新核对；不把未知结果自动重试。前台检查属于调用时保护，不宣称连续占用监控或任意代码沙箱。
+
+2026-11-05 恢复与弹窗处理：
+- 若只是 status=running，保留连接并查询原ID，不能为了等结果而重连。
+- 连接确已断开时，保存稿按明确完整路径重新定位；未保存稿先 start_connection，再 list_documents。根据本单已知ID、名称、路径、尺寸确定唯一文档，用 document(action=recover_document,parameters={recovery_id:本次列表标识})恢复token。标识5分钟有效；核对应用进程创建时间、文档ID及身份字段，变化即拒绝。恢复不改文档；不凭“当前活动文档”认领。
+- diagnose只读标准模态窗/禁用所属窗口的提示文字、按钮名称并分类；不读取输入框、密码或账号内容，不点击、不切焦点，不关闭任何提示。自定义/不可访问弹窗可能读不到，须明确限制。
+- 非拉丁路径提示先核对原操作，再对后续导出用ASCII临时路径；缺字体、色彩策略、文字布局更新先核实本单要求；覆盖改为新版本路径；恢复/丢弃、账号许可等不得自动确认。未知提示先诊断，禁止重复制作或全局禁用警告。
+- 本版不修复Adobe本体、驱动或任意格式故障，也不建立自动修复、驻留点击或后台监控。
+
+2026-11-13 图片导出修订：
+- export_preview先在独立临时文档合成可见画面，图片写入目标目录内独立暂存位置；核对原稿身份、图层、保存状态、历史与选择范围不变，临时稿关闭，再实际解码、核对尺寸/模式/位深，最后无覆盖发布。正常返回含sourcePreserved、temporaryDocumentClosed及image；不只看文件存在。原稿无需为了每次预览关闭重开，不把原稿压平。
+- PNG保留透明及8/16位，color_policy默认preserve。CMYK转PNG须按本单屏幕输出决定显式传color_policy=srgb；不默认转换印刷原稿。JPG必填jpeg_background（#RRGGBB，如#FFFFFF），jpeg_quality可选0至12，默认10。16位转JPG另需allow_8bit_conversion=true，仅改临时副本。32位/HDR与其他模式直接报告需单独决定，不自动色调映射。PNG不接收JPEG专用参数。
+- 依本单用途自主选择明确的输出参数，不为可逆的普通看稿底色反复询问用户；需要透明时选PNG，客户明确JPG底色/颜色要求时遵守。专色、印刷转换或HDR映射未确定时先保留工程并说明缺项。
+- “保存为此格式可能丢失信息”等可访问提示归为image_format_information_loss；这只说明提示类型，不自动证明可以接受。已阻塞的旧操作先查询原ID并核对现场，不能再发新版导出叠加。新流程预防后续图片保存提示，不代替源稿保存，也不处理所有Adobe窗口。
+- 不改变全局或临时displayDialogs，不自动点击提示、不建驻留任务、不重启PS。失败时不发布未验证图片；保留临时文件位置便于核查。出现临时稿无法关闭或原稿状态不符时停止受影响操作，明确报告，不关闭其他文档。
+
+- 1.3.1补充PNG颜色配置保留：使用单次原生保存动作显式嵌入ICC，不修改app.displayDialogs；RGB/CMYK等源稿带颜色配置时，PNG/JPG缺少ICC即不发布。原生脚本枚举使用ExtendScript的ColorProfile，不混用UXP名称。

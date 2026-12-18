@@ -1,0 +1,7 @@
+settings.json
+vendor/
+node_modules/
+catalog/
+outputs/
+*.rp
+*.rplib

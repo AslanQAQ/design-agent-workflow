@@ -1,0 +1,12 @@
+{
+  "name": "photoshop-native-workflow",
+  "version": "1.3.2",
+  "description": "定位文档、保留可编辑 PSD、导出预览。",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Photoshop 工作流",
+    "shortDescription": "定位文档、保留可编辑 PSD、导出预览。",
+    "longDescription": "定位文档、保留可编辑 PSD、导出预览。 请先查看目录中的环境与权限说明。",
+    "category": "Design"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "illustrator_native_workflow": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "mcp/server.mjs"
+      ],
+      "cwd": "./"
+    }
+  }
+}

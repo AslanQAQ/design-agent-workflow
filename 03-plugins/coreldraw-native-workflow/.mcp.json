@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "coreldraw_native_workflow": {
+      "type": "stdio",
+      "command": "python",
+      "args": [
+        "-B",
+        "-X",
+        "utf8",
+        "-u",
+        "mcp/server.py"
+      ],
+      "cwd": "./"
+    }
+  }
+}

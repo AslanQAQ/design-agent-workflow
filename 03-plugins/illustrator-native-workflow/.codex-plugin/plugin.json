@@ -1,0 +1,12 @@
+{
+  "name": "illustrator-native-workflow",
+  "version": "1.4.1",
+  "description": "连接本机桥接，核对画板与文字，另存工程并导出。",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Illustrator 工作流",
+    "shortDescription": "连接本机桥接，核对画板与文字，另存工程并导出。",
+    "longDescription": "连接本机桥接，核对画板与文字，另存工程并导出。 请先查看目录中的环境与权限说明。",
+    "category": "Design"
+  }
+}

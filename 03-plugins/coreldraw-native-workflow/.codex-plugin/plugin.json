@@ -1,0 +1,12 @@
+{
+  "name": "coreldraw-native-workflow",
+  "version": "1.0.1",
+  "description": "检查指定 CDR 文档，另存与导出 PNG 预览。",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "CorelDRAW 工作流",
+    "shortDescription": "检查指定 CDR 文档，另存与导出 PNG 预览。",
+    "longDescription": "检查指定 CDR 文档，另存与导出 PNG 预览。 请先查看目录中的环境与权限说明。",
+    "category": "Design"
+  }
+}
