@@ -1,0 +1,4 @@
+interface:
+  display_name: "美工接单与交付质检"
+  short_description: "辨明客户要求与参考，选择构图、独立审稿、精准返修并核对可编辑交付"
+  default_prompt: "请用 $design-order-delivery 处理这单美工任务，结合前后图文找准要求和版本，按本轮范围检查实际画面与交付物。"

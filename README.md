@@ -1,25 +1,30 @@
 # 设计 Agent 工作流
 
-第一次用 GitHub，可以从这三步开始。
+**把客户的聊天、原稿和一轮轮修改意见，整理成能继续编辑和交付的设计稿。**
 
-1. 打开[首版下载页 v0.1](https://github.com/AslanQAQ/design-agent-workflow/releases/tag/v0.1)。
-2. 找到 **Assets（下载文件）**，点 [design-agent-workflow-v0.1.zip](https://github.com/AslanQAQ/design-agent-workflow/releases/download/v0.1/design-agent-workflow-v0.1.zip)。
-3. 解压后先打开《快速开始.md》，把整个 `design-order-delivery` 文件夹交给能读本地文件的 Agent，再用自己的内容做封面和信息最密的一页。
+这里提供中文技能 `design-order-delivery`，适合自己接单的设计师和小型工作室。你可以只让助手判断能不能接、帮你看稿，也可以在已连接设计软件的环境里完成制作和返修。
 
-## 这套工作流能帮你做什么
+**[下载完整工作流 v1.2.0](https://github.com/AslanQAQ/design-agent-workflow/releases/download/v1.2.0/design-agent-workflow-v1.2.0.zip)**　·　[快速开始](快速开始.md)　·　[版本记录](CHANGELOG.md)　·　[保留的 PPT 首版](https://github.com/AslanQAQ/design-agent-workflow/releases/tag/v0.1)
 
-用自然语言告诉 Agent 这份 PPT 给谁看、用来做什么、手上有哪些材料。先看代表页，方向定了再展开整套。交稿前在 WPS 里重开文件，在副本中改字换图，保存后再打开确认。
+解压后把整个 `design-order-delivery` 文件夹交给能读取本地文件的助手，先给它一份有权处理的材料。已经安装过旧版时，先备份自己的改动，避免在同一位置同时启用两份同名技能。
 
-| 我想做什么 | 看哪一份 |
-| --- | --- |
-| 准备环境，开始第一次制作 | [快速开始](02-by-software/wps-ppt/快速开始.md) |
-| 让 Agent 按需求、代表页、整套、验稿的顺序执行 | [工作流说明](01-workflow-core/skills/design-order-delivery/SKILL.md) · [配套说明](01-workflow-core/skills/design-order-delivery/references/) |
-| 发给客户前检查内容、版面与可编辑性 | [交稿前 5 项自检清单](02-by-software/wps-ppt/交稿前5项自检清单.md) |
+> 请读 design-order-delivery/SKILL.md。这几张截图是不同轮次的意见。先告诉我客户要改的是哪版、哪一页、哪个位置，哪些内容要保留。只分析，先别改文件。
 
-本版在 Windows、Codex、Python 和 WPS 演示的组合上做过短稿实测。用于生成可编辑 PPTX 的上游工具需单独准备。示例采用 [PPT Master v6.8.0](https://github.com/hugohe3/ppt-master/releases/tag/v6.8.0)。
+## 这次要解决什么
 
-## 使用和署名
+| 你手里的事 | 工作流会帮你检查 | 直接看 |
+|---|---|---|
+| 客户只说了一句“这个能做吗” | 交什么、差什么、什么会影响价格或交期 | [询单到售后](01-workflow-core/skills/design-order-delivery/references/studio-workflow.md) |
+| 要做一套海报、包装、画册或演示稿 | 试用最难处理的素材，先看一处能决定整套方向的实际输出 | [按品类开工](01-workflow-core/skills/design-order-delivery/references/order-types.md) |
+| 收到几张圈注截图，前后似乎矛盾 | 对上实际被评版本，定位到字、图层或轮廓，核对相邻保留区 | [参考、审稿与返修](01-workflow-core/skills/design-order-delivery/references/visual-review.md) |
+| 要交可编辑工程、预览和生产文件 | 逐件核实采用版，重开原生文件，用副本试改，检查交付包 | [源文件与交付验证](01-workflow-core/skills/design-order-delivery/references/delivery-checks.md) |
 
-个人学习、团队协作和设计师接收费项目都可以使用。原创 Skill 与脚本采用 MIT 许可，本版涵盖工作流目录和其中引用的内部说明。原创教程、检查表和其他说明文档采用 CC BY 4.0 许可。分发 Skill 时保留版权与许可声明。分享或改编文档时请注明“可编辑 PPT 交付工作流贡献者”，附许可链接并说明所作修改。请勿冒充工作室，或暗示第三方课程、产品、服务获工作室官方背书。[许可范围与正式条款](LICENSE)
+## 先试一个小任务
 
-[版本记录](CHANGELOG.md)
+拿一份自己的旧稿，让助手只检查一页。看它能否指出客户标注的位置、对应的原话，以及改动会影响什么。确认理解一致后，再让它在副本上试改。要试 PPT，可直接用 [WPS 示例](02-by-software/wps-ppt/快速开始.md) 和 [交稿前 5 项检查](02-by-software/wps-ppt/交稿前5项自检清单.md)。
+
+工作流入口是 [SKILL.md](01-workflow-core/skills/design-order-delivery/SKILL.md)。四份配套说明都在技能文件夹内，可以随文件夹一起使用。工作流提供做事方法和检查标准，制作软件、字体、素材、软件连接工具需自行准备。无法打开原生文件时，只能报告已有证据能支持的结论。
+
+## 使用与署名
+
+个人学习、团队协作和收费设计项目都可以使用。技能文件夹内的原创内容采用 MIT 许可，分发时保留版权和许可声明。教程、检查表等原创文档采用 CC BY 4.0，分享或改编时请署名、附许可链接并说明改动。第三方工具和素材遵循各自许可。[查看许可范围与署名方式](LICENSE)
